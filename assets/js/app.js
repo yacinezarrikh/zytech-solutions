@@ -385,8 +385,44 @@
       var url = "mailto:" + C.site.contact.email +
         "?subject=" + encodeURIComponent(t(f.emailSubject, lang)) +
         "&body=" + encodeURIComponent(lines);
-      status.textContent = t(f.success, lang);
-      window.location.href = url;
+      var btn = form.querySelector('button[type="submit"]');
+      var payload = {
+        _subject: t(f.emailSubject, lang),
+        _template: "table",
+        _captcha: "false",
+        _honey: "",
+        "Nom": get("nom"),
+        "Societe": get("societe"),
+        "Telephone": get("tel"),
+        "E-mail": get("email"),
+        "Ville": get("ville"),
+        "Type de site": get("typesite"),
+        "Domaines": systems.join(", "),
+        "Delai": get("delai"),
+        "Message": get("message")
+      };
+      var fallback = function () {
+        status.textContent = t(f.fallback, lang);
+        window.location.href = url;
+      };
+      if (btn) btn.disabled = true;
+      status.textContent = t(f.sending, lang);
+      fetch("https://formsubmit.co/ajax/" + C.site.contact.email, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.json().catch(function () { return { success: false }; }); })
+        .then(function (d) {
+          if (d && (d.success === true || d.success === "true")) {
+            status.textContent = t(f.sent, lang);
+            form.reset();
+          } else {
+            fallback();
+          }
+        })
+        .catch(fallback)
+        .then(function () { if (btn) btn.disabled = false; });
     });
   }
 

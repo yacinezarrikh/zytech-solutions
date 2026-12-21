@@ -3760,7 +3760,7 @@
             },
             "form": {
               "title": "Demander un devis",
-              "intro": "Sept champs, deux minutes. Le formulaire ouvre votre logiciel de messagerie avec la demande déjà rédigée : rien n'est envoyé à un serveur.",
+              "intro": "Sept champs, deux minutes. La demande part directement vers notre boîte ; si l'envoi échoue, votre logiciel de messagerie s'ouvre avec le texte prêt.",
               "name": "Nom et prénom",
               "company": "Société",
               "optional": "(facultatif)",
@@ -3787,11 +3787,14 @@
               ],
               "message": "Décrivez le site et le besoin",
               "submit": "Envoyer la demande de devis",
-              "note": "Ce formulaire n'envoie rien à un serveur : il ouvre votre logiciel de messagerie avec la demande déjà rédigée. Si rien ne s'ouvre, appelez-nous ou écrivez-nous directement, les coordonnées sont à côté.",
+              "note": "Vos informations passent par le service FormSubmit pour arriver dans notre boîte, et ne servent qu'à répondre à votre demande.",
               "success": "Votre logiciel de messagerie devrait s'ouvrir avec la demande pré-remplie. S'il ne s'ouvre pas, appelez-nous.",
               "errorRequired": "À compléter :",
               "emailSubject": "Demande de devis — ZY Tech Solutions",
-              "emailBodyIntro": "Demande de devis envoyée depuis le site :"
+              "emailBodyIntro": "Demande de devis envoyée depuis le site :",
+              "sending": "Envoi en cours…",
+              "sent": "Demande envoyée. Nous vous répondons par téléphone ou par e-mail.",
+              "fallback": "L'envoi direct n'a pas abouti : votre logiciel de messagerie s'ouvre avec la demande rédigée. Si rien ne s'ouvre, appelez-nous."
             }
           },
           {
@@ -3853,7 +3856,7 @@
             },
             "form": {
               "title": "طلب عرض سعر",
-              "intro": "سبعة حقول، دقيقتان. النموذج يفتح برنامج بريدك والطلب مكتوب مسبقًا: لا يُرسل شيء إلى أي خادم.",
+              "intro": "سبعة حقول، دقيقتان. يُرسل الطلب مباشرة إلى بريدنا؛ وإن فشل الإرسال يُفتح برنامج بريدك والنص جاهز.",
               "name": "الاسم الكامل",
               "company": "الشركة",
               "optional": "(اختياري)",
@@ -3880,11 +3883,14 @@
               ],
               "message": "صف الموقع والحاجة",
               "submit": "أرسل طلب عرض السعر",
-              "note": "هذا النموذج لا يُرسل شيئًا إلى خادم: يفتح برنامج بريدك والطلب مكتوب مسبقًا. إن لم يُفتح شيء، اتصل بنا أو اكتب إلينا مباشرة، بيانات الاتصال بجانبك.",
+              "note": "تمر معلوماتك عبر خدمة FormSubmit لتصل إلى بريدنا، ولا تُستعمل إلا للرد على طلبك.",
               "success": "يفترض أن يُفتح برنامج بريدك والطلب مملوء. إن لم يُفتح، اتصل بنا.",
               "errorRequired": "يجب إكمال:",
               "emailSubject": "طلب عرض سعر — ZY Tech Solutions",
-              "emailBodyIntro": "طلب عرض سعر مرسل من الموقع:"
+              "emailBodyIntro": "طلب عرض سعر مرسل من الموقع:",
+              "sending": "جارٍ الإرسال…",
+              "sent": "تم إرسال الطلب. نرد عليك هاتفيًا أو بالبريد الإلكتروني.",
+              "fallback": "لم ينجح الإرسال المباشر: يُفتح برنامج بريدك والطلب مكتوب. إن لم يُفتح شيء، اتصل بنا."
             }
           },
           {
@@ -3946,7 +3952,7 @@
             },
             "form": {
               "title": "Request a quote",
-              "intro": "Seven fields, two minutes. The form opens your email program with the request already written: nothing is sent to a server.",
+              "intro": "Seven fields, two minutes. The request goes straight to our mailbox; if sending fails, your email program opens with the text ready.",
               "name": "Full name",
               "company": "Company",
               "optional": "(optional)",
@@ -3973,11 +3979,14 @@
               ],
               "message": "Describe the site and the need",
               "submit": "Send the quote request",
-              "note": "This form sends nothing to a server: it opens your email program with the request already written. If nothing opens, call us or write to us directly, the details are alongside.",
+              "note": "Your details go through the FormSubmit service to reach our mailbox, and are used only to answer your request.",
               "success": "Your email program should open with the request filled in. If it does not, call us.",
               "errorRequired": "To complete:",
               "emailSubject": "Quote request — ZY Tech Solutions",
-              "emailBodyIntro": "Quote request sent from the website:"
+              "emailBodyIntro": "Quote request sent from the website:",
+              "sending": "Sending…",
+              "sent": "Request sent. We will answer by phone or email.",
+              "fallback": "The direct send did not go through: your email program opens with the request written out. If nothing opens, call us."
             }
           },
           {
