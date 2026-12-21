@@ -20,6 +20,7 @@
     alarm: S('<path d="M6 16V10a6 6 0 1112 0v6l1.5 2.5h-15L6 16z"/><path d="M10 21a2 2 0 004 0"/><path d="M12 3V1.6"/>'),
     flame: S('<path d="M12 21c3.6 0 6-2.4 6-5.4 0-4.2-4.3-5.9-3.4-11.6-2.6 1.2-4.4 3.6-4.4 5.9 0 1.2.4 2 .4 2S9 11 8 10.2c-.7 1.2-2 2.9-2 5.4C6 18.6 8.4 21 12 21z"/>'),
     access: S('<rect x="3" y="5" width="13" height="10" rx="1.6"/><path d="M6.5 9.5h5"/><path d="M19 7v10"/><circle cx="19" cy="12" r="1.1"/>'),
+    lock: S('<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/><circle cx="12" cy="15.5" r="1.4"/>'),
     network: S('<rect x="9" y="2.5" width="6" height="5" rx="1.2"/><rect x="2" y="16.5" width="6" height="5" rx="1.2"/><rect x="16" y="16.5" width="6" height="5" rx="1.2"/><path d="M12 7.5v4M5 16.5v-2.2h14v2.2"/>'),
     energy: S('<rect x="2.5" y="7" width="19" height="10" rx="1.6"/><path d="M6 7v10M10 7v10M14 7v10M18 7v10"/><path d="M2.5 11.5h19"/>'),
     gate: S('<path d="M3 20V8l9-4 9 4v12"/><path d="M7 20v-7h10v7"/><path d="M7 16h10"/><path d="M2 20h20"/>'),
@@ -63,10 +64,10 @@
 
   function detectLang() {
     var q = new URLSearchParams(location.search).get("lang");
-    if (q === "ar" || q === "fr") return q;
+    if (q === "ar" || q === "fr" || q === "en") return q;
     var h = location.hash.replace("#", "");
-    if (h === "ar" || h === "fr") return h;
-    try { var v = localStorage.getItem(LS_KEY); if (v === "ar" || v === "fr") return v; } catch (e) {}
+    if (h === "ar" || h === "fr" || h === "en") return h;
+    try { var v = localStorage.getItem(LS_KEY); if (v === "ar" || v === "fr" || v === "en") return v; } catch (e) {}
     return C.site.defaultLang || "fr";
   }
 
@@ -88,6 +89,7 @@
           '<span class="lang" role="group" aria-label="' + esc(t(ui.langLabel, lang)) + '">' +
             '<button type="button" data-lang="fr" aria-pressed="' + (lang === "fr") + '">FR</button>' +
             '<button type="button" data-lang="ar" aria-pressed="' + (lang === "ar") + '">ع</button>' +
+            '<button type="button" data-lang="en" aria-pressed="' + (lang === "en") + '">EN</button>' +
           "</span>" +
         "</nav>" +
         '<button class="theme-btn" type="button" data-theme-toggle aria-label="' + esc(t(ui.themeToggle, lang)) + '">' + ic(theme() === "dark" ? "sun" : "moon") + "</button>" +
@@ -229,6 +231,46 @@
       "</div></section>";
     },
 
+    devis: function (b) {
+      var f = b.form, ct = C.site.contact;
+      var siteOpts = f.siteTypes.map(function (s) { return "<option>" + esc(t(s, lang)) + "</option>"; }).join("");
+      var timeOpts = f.timings.map(function (s) { return "<option>" + esc(t(s, lang)) + "</option>"; }).join("");
+      var checks = C.services.map(function (s) {
+        var n = esc(t(s.name, lang));
+        return '<label class="check"><input type="checkbox" name="systemes" value="' + n + '"><span>' + n + "</span></label>";
+      }).join("");
+      return '<section class="sec"><div class="wrap contact-grid">' +
+        '<form class="form" id="devis-form" novalidate>' +
+          "<h2>" + rich(t(f.title, lang)) + "</h2>" +
+          '<p class="form-note">' + rich(t(f.intro, lang)) + "</p>" +
+          '<div class="row2">' +
+            '<div class="field"><label for="d-nom">' + rich(t(f.name, lang)) + '</label><input id="d-nom" name="nom" autocomplete="name" required></div>' +
+            '<div class="field"><label for="d-tel">' + rich(t(f.phone, lang)) + '</label><input id="d-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></div>' +
+          "</div>" +
+          '<div class="row2">' +
+            '<div class="field"><label for="d-mail">' + rich(t(f.email, lang)) + '</label><input id="d-mail" name="email" type="email" autocomplete="email"></div>' +
+            '<div class="field"><label for="d-soc">' + rich(t(f.company, lang)) + ' <span class="hint">' + rich(t(f.optional, lang)) + '</span></label><input id="d-soc" name="societe" autocomplete="organization"></div>' +
+          "</div>" +
+          '<div class="row2">' +
+            '<div class="field"><label for="d-ville">' + rich(t(f.city, lang)) + '</label><input id="d-ville" name="ville" autocomplete="address-level2"></div>' +
+            '<div class="field"><label for="d-type">' + rich(t(f.siteType, lang)) + '</label><select id="d-type" name="typesite">' + siteOpts + "</select></div>" +
+          "</div>" +
+          '<div class="field"><span class="lbl">' + rich(t(f.systems, lang)) + '</span><div class="checks">' + checks + '</div><p class="hint">' + rich(t(f.systemsHint, lang)) + "</p></div>" +
+          '<div class="field"><label for="d-delai">' + rich(t(f.timing, lang)) + '</label><select id="d-delai" name="delai">' + timeOpts + "</select></div>" +
+          '<div class="field"><label for="d-msg">' + rich(t(f.message, lang)) + '</label><textarea id="d-msg" name="message" required></textarea></div>' +
+          '<button class="btn btn-primary" type="submit">' + rich(t(f.submit, lang)) + ic("arrow") + "</button>" +
+          '<p class="form-status" id="devis-status" role="status" aria-live="polite"></p>' +
+          '<p class="form-note">' + rich(t(f.note, lang)) + "</p>" +
+        "</form>" +
+        '<aside class="info">' +
+          '<div class="info-item">' + ic("phone") + "<div><span>" + rich(t(b.labels.phone, lang)) + "</span><a href=\"tel:" + esc(ct.phoneRaw) + "\">" + esc(ct.phoneDisplay) + "</a><p dir=\"ltr\" style=\"font-size:13px;color:var(--muted)\">" + esc(ct.phoneIntl) + "</p></div></div>" +
+          '<div class="info-item">' + ic("mail") + "<div><span>" + rich(t(b.labels.email, lang)) + "</span><a dir=\"ltr\" href=\"mailto:" + esc(ct.email) + "\">" + esc(ct.email) + "</a></div></div>" +
+          '<div class="info-item">' + ic("pin") + "<div><span>" + rich(t(b.labels.address, lang)) + "</span><p>" + rich(t(ct.address, lang)) + "</p></div></div>" +
+          '<div class="info-item">' + ic("clock") + "<div><span>" + rich(t(b.labels.hours, lang)) + "</span><p>" + rich(t(ct.hours, lang)) + "</p></div></div>" +
+        "</aside>" +
+      "</div></section>";
+    },
+
     phead: function (b) {
       var crumb = '<div class="crumb"><a href="' + href("index.html") + '">' + rich(t(C.ui.crumbHome, lang)) + "</a>" + ic("arrow") +
         (b.crumbParent ? '<a href="' + href(b.crumbParent.slug) + '">' + rich(t(b.crumbParent.label, lang)) + "</a>" + ic("arrow") : "") +
@@ -309,6 +351,45 @@
     });
   }
 
+  function wireDevis() {
+    var form = document.getElementById("devis-form");
+    if (!form) return;
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var page = C.pages.devis[lang] || C.pages.devis.fr;
+      var blk = page.blocks.filter(function (x) { return x.type === "devis"; })[0];
+      var f = blk.form;
+      var status = document.getElementById("devis-status");
+      var data = new FormData(form);
+      var get = function (k) { return (data.get(k) || "").toString().trim(); };
+      var systems = data.getAll("systemes").map(function (v) { return v.toString(); });
+      var missing = [];
+      if (!get("nom")) missing.push(t(f.name, lang));
+      if (!get("tel")) missing.push(t(f.phone, lang));
+      if (!get("message")) missing.push(t(f.message, lang));
+      if (missing.length) { status.textContent = t(f.errorRequired, lang) + " " + missing.join(", "); return; }
+      var lines = [
+        t(f.emailBodyIntro, lang),
+        "",
+        t(f.name, lang) + " : " + get("nom"),
+        t(f.phone, lang) + " : " + get("tel"),
+        get("email") ? t(f.email, lang) + " : " + get("email") : "",
+        get("societe") ? t(f.company, lang) + " : " + get("societe") : "",
+        get("ville") ? t(f.city, lang) + " : " + get("ville") : "",
+        t(f.siteType, lang) + " : " + get("typesite"),
+        t(f.systems, lang) + " : " + (systems.length ? systems.join(", ") : "-"),
+        t(f.timing, lang) + " : " + get("delai"),
+        "",
+        get("message")
+      ].filter(function (l) { return l !== ""; }).join("\n");
+      var url = "mailto:" + C.site.contact.email +
+        "?subject=" + encodeURIComponent(t(f.emailSubject, lang)) +
+        "&body=" + encodeURIComponent(lines);
+      status.textContent = t(f.success, lang);
+      window.location.href = url;
+    });
+  }
+
   /* ---------- rendu ---------- */
   function render() {
     var html = document.documentElement;
@@ -350,6 +431,7 @@
       burger.innerHTML = ic(!open ? "close" : "menu");
     });
     wireForm();
+    wireDevis();
   }
 
   function theme() {
