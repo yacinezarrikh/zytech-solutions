@@ -221,7 +221,6 @@
           '<button class="btn btn-primary" type="submit">' + rich(t(f.submit, lang)) + ic("arrow") + "</button>" +
           '<p class="form-status" id="form-status" role="status" aria-live="polite"></p>' +
           '<p class="form-note">' + rich(t(f.note, lang)) + "</p>" +
-          '<p class="form-note">' + rich(t(f.directLabel, lang)) + ' <a dir="ltr" href="mailto:' + esc(ct.email) + '">' + esc(ct.email) + "</a></p>" +
         "</form>" +
         '<aside class="info">' +
           '<div class="info-item">' + ic("phone") + "<div><span>" + rich(t(b.labels.phone, lang)) + "</span><a href=\"tel:" + esc(ct.phoneRaw) + "\">" + esc(ct.phoneDisplay) + "</a><p dir=\"ltr\" style=\"font-size:13px;color:var(--muted)\">" + esc(ct.phoneIntl) + "</p></div></div>" +
@@ -267,6 +266,7 @@
           '<button class="btn btn-primary" type="submit">' + rich(t(f.submit, lang)) + ic("arrow") + "</button>" +
           '<p class="form-status" id="devis-status" role="status" aria-live="polite"></p>' +
           '<p class="form-note">' + rich(t(f.note, lang)) + "</p>" +
+          '<p class="form-note">' + rich(t(f.directLabel, lang)) + ' <a dir="ltr" href="mailto:' + esc(ct.email) + '">' + esc(ct.email) + "</a></p>" +
         "</form>" +
         '<aside class="info">' +
           '<div class="info-item">' + ic("phone") + "<div><span>" + rich(t(b.labels.phone, lang)) + "</span><a href=\"tel:" + esc(ct.phoneRaw) + "\">" + esc(ct.phoneDisplay) + "</a><p dir=\"ltr\" style=\"font-size:13px;color:var(--muted)\">" + esc(ct.phoneIntl) + "</p></div></div>" +
