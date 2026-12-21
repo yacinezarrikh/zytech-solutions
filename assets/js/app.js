@@ -106,7 +106,7 @@
         "<div><h4>" + rich(t(f.colSite, lang)) + "</h4><ul>" + links + "</ul></div>" +
         "<div><h4>" + rich(t(f.colContact, lang)) + "</h4><ul>" +
           "<li><a href=\"tel:" + esc(ct.phoneRaw) + "\">" + esc(ct.phoneDisplay) + "</a></li>" +
-          "<li><a dir=\"ltr\" href=\"mailto:" + esc(ct.emailRaw) + "\">" + esc(ct.email) + "</a></li>" +
+          "<li><a dir=\"ltr\" href=\"mailto:" + esc(ct.email) + "\">" + esc(ct.email) + "</a></li>" +
         "</ul></div>" +
       "</div>" +
       '<div class="ftr-bot"><span>' + rich(t(f.legal, lang)) + "</span><span>" + rich(t(f.built, lang)) + "</span></div>" +
@@ -222,7 +222,7 @@
         "</form>" +
         '<aside class="info">' +
           '<div class="info-item">' + ic("phone") + "<div><span>" + rich(t(b.labels.phone, lang)) + "</span><a href=\"tel:" + esc(ct.phoneRaw) + "\">" + esc(ct.phoneDisplay) + "</a><p dir=\"ltr\" style=\"font-size:13px;color:var(--muted)\">" + esc(ct.phoneIntl) + "</p></div></div>" +
-          '<div class="info-item">' + ic("mail") + "<div><span>" + rich(t(b.labels.email, lang)) + "</span><a dir=\"ltr\" href=\"mailto:" + esc(ct.emailRaw) + "\">" + esc(ct.email) + "</a></div></div>" +
+          '<div class="info-item">' + ic("mail") + "<div><span>" + rich(t(b.labels.email, lang)) + "</span><a dir=\"ltr\" href=\"mailto:" + esc(ct.email) + "\">" + esc(ct.email) + "</a></div></div>" +
           '<div class="info-item">' + ic("pin") + "<div><span>" + rich(t(b.labels.address, lang)) + "</span><p>" + rich(t(ct.address, lang)) + "</p></div></div>" +
           '<div class="info-item">' + ic("clock") + "<div><span>" + rich(t(b.labels.hours, lang)) + "</span><p>" + rich(t(ct.hours, lang)) + "</p></div></div>" +
         "</aside>" +
@@ -301,7 +301,7 @@
         "",
         get("message")
       ].filter(function (l) { return l !== ""; }).join("\n");
-      var url = "mailto:" + C.site.contact.emailRaw +
+      var url = "mailto:" + C.site.contact.email +
         "?subject=" + encodeURIComponent(t(f.emailSubject, lang)) +
         "&body=" + encodeURIComponent(lines);
       status.textContent = t(f.success, lang);

@@ -1,5 +1,5 @@
 /* ZY Tech Solutions — feuille de style unique
-   Palette sombre, un seul accent. Propriétés logiques (RTL sans surcharge). */
+   Palette claire par défaut (thème sombre en option), un seul accent. Propriétés logiques (RTL sans surcharge). */
 
 :root{
   --bg:#f5f7f6;
