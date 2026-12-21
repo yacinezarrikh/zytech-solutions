@@ -3795,7 +3795,8 @@ window.ZY_CONTENT = {
               "emailBodyIntro": "Demande de devis envoyée depuis le site :",
               "sending": "Envoi en cours…",
               "sent": "Demande envoyée. Nous vous répondons par téléphone ou par e-mail.",
-              "fallback": "L'envoi direct n'a pas abouti : votre logiciel de messagerie s'ouvre avec la demande rédigée. Si rien ne s'ouvre, appelez-nous."
+              "fallback": "L'envoi direct n'a pas abouti : votre logiciel de messagerie s'ouvre avec la demande rédigée. Si rien ne s'ouvre, appelez-nous.",
+              "directLabel": "Ou écrivez directement :"
             }
           },
           {
@@ -3891,7 +3892,8 @@ window.ZY_CONTENT = {
               "emailBodyIntro": "طلب عرض سعر مرسل من الموقع:",
               "sending": "جارٍ الإرسال…",
               "sent": "تم إرسال الطلب. نرد عليك هاتفيًا أو بالبريد الإلكتروني.",
-              "fallback": "لم ينجح الإرسال المباشر: يُفتح برنامج بريدك والطلب مكتوب. إن لم يُفتح شيء، اتصل بنا."
+              "fallback": "لم ينجح الإرسال المباشر: يُفتح برنامج بريدك والطلب مكتوب. إن لم يُفتح شيء، اتصل بنا.",
+              "directLabel": "أو اكتب مباشرة إلى:"
             }
           },
           {
@@ -3987,7 +3989,8 @@ window.ZY_CONTENT = {
               "emailBodyIntro": "Quote request sent from the website:",
               "sending": "Sending…",
               "sent": "Request sent. We will answer by phone or email.",
-              "fallback": "The direct send did not go through: your email program opens with the request written out. If nothing opens, call us."
+              "fallback": "The direct send did not go through: your email program opens with the request written out. If nothing opens, call us.",
+              "directLabel": "Or write directly to:"
             }
           },
           {

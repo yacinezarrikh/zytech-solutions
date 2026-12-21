@@ -221,6 +221,7 @@
           '<button class="btn btn-primary" type="submit">' + rich(t(f.submit, lang)) + ic("arrow") + "</button>" +
           '<p class="form-status" id="form-status" role="status" aria-live="polite"></p>' +
           '<p class="form-note">' + rich(t(f.note, lang)) + "</p>" +
+          '<p class="form-note">' + rich(t(f.directLabel, lang)) + ' <a dir="ltr" href="mailto:' + esc(ct.email) + '">' + esc(ct.email) + "</a></p>" +
         "</form>" +
         '<aside class="info">' +
           '<div class="info-item">' + ic("phone") + "<div><span>" + rich(t(b.labels.phone, lang)) + "</span><a href=\"tel:" + esc(ct.phoneRaw) + "\">" + esc(ct.phoneDisplay) + "</a><p dir=\"ltr\" style=\"font-size:13px;color:var(--muted)\">" + esc(ct.phoneIntl) + "</p></div></div>" +
@@ -374,55 +375,23 @@
       form.reset();
     }
     form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
+      if (form.getAttribute("data-sending") === "true") { ev.preventDefault(); return; }
       var data = new FormData(form);
       var get = function (k) { return (data.get(k) || "").toString().trim(); };
       var missing = [];
       if (!get("Nom")) missing.push(t(f.name, lang));
       if (!get("Telephone")) missing.push(t(f.phone, lang));
       if (!get("Message")) missing.push(t(f.message, lang));
-      if (missing.length) { status.textContent = t(f.errorRequired, lang) + " " + missing.join(", "); return; }
-
-      var payload = {};
-      data.forEach(function (v, k) {
-        if (k.charAt(0) === "_" || v === "") return;
-        payload[k] = payload[k] ? payload[k] + ", " + v : v;
-      });
-      payload._subject = t(f.emailSubject, lang);
-      payload._template = "table";
-      payload._captcha = "false";
-
-      var sent = false;
-      var postNatively = function () {
-        if (sent) return;
-        sent = true;
-        form.submit();
-      };
-      var ctrl = window.AbortController ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); postNatively(); }, 7000);
-
+      if (missing.length) {
+        ev.preventDefault();
+        status.textContent = t(f.errorRequired, lang) + " " + missing.join(", ");
+        return;
+      }
+      form.setAttribute("data-sending", "true");
       if (btn) btn.disabled = true;
       status.textContent = t(f.sending, lang);
-      fetch("https://formsubmit.co/ajax/dfd2bfb6bbe36637c7f46081b21713ed", {
-        method: "POST",
-        headers: { "Accept": "application/json" },
-        body: new URLSearchParams(payload),
-        signal: ctrl ? ctrl.signal : undefined
-      })
-        .then(function (r) { return r.json().catch(function () { return { success: false }; }); })
-        .then(function (d) {
-          clearTimeout(timer);
-          if (sent) return;
-          if (d && (d.success === true || d.success === "true")) {
-            sent = true;
-            status.textContent = t(f.sent, lang);
-            form.reset();
-            if (btn) btn.disabled = false;
-          } else {
-            postNatively();
-          }
-        })
-        .catch(function () { clearTimeout(timer); postNatively(); });
+      if (subj) subj.value = t(f.emailSubject, lang);
+      if (nx) nx.value = next;
     });
   }
 
