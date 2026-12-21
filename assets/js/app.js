@@ -237,27 +237,32 @@
       var timeOpts = f.timings.map(function (s) { return "<option>" + esc(t(s, lang)) + "</option>"; }).join("");
       var checks = C.services.map(function (s) {
         var n = esc(t(s.name, lang));
-        return '<label class="check"><input type="checkbox" name="systemes" value="' + n + '"><span>' + n + "</span></label>";
+        return '<label class="check"><input type="checkbox" name="Domaines" value="' + n + '"><span>' + n + "</span></label>";
       }).join("");
       return '<section class="sec"><div class="wrap contact-grid">' +
-        '<form class="form" id="devis-form" novalidate>' +
+        '<form class="form" id="devis-form" novalidate method="post" action="https://formsubmit.co/dfd2bfb6bbe36637c7f46081b21713ed">' +
+          '<input type="hidden" name="_subject" value="">' +
+          '<input type="hidden" name="_template" value="table">' +
+          '<input type="hidden" name="_captcha" value="false">' +
+          '<input type="hidden" name="_next" value="">' +
+          '<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">' +
           "<h2>" + rich(t(f.title, lang)) + "</h2>" +
           '<p class="form-note">' + rich(t(f.intro, lang)) + "</p>" +
           '<div class="row2">' +
-            '<div class="field"><label for="d-nom">' + rich(t(f.name, lang)) + '</label><input id="d-nom" name="nom" autocomplete="name" required></div>' +
-            '<div class="field"><label for="d-tel">' + rich(t(f.phone, lang)) + '</label><input id="d-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></div>' +
+            '<div class="field"><label for="d-nom">' + rich(t(f.name, lang)) + '</label><input id="d-nom" name="Nom" autocomplete="name" required></div>' +
+            '<div class="field"><label for="d-tel">' + rich(t(f.phone, lang)) + '</label><input id="d-tel" name="Telephone" type="tel" autocomplete="tel" inputmode="tel" required></div>' +
           "</div>" +
           '<div class="row2">' +
-            '<div class="field"><label for="d-mail">' + rich(t(f.email, lang)) + '</label><input id="d-mail" name="email" type="email" autocomplete="email"></div>' +
-            '<div class="field"><label for="d-soc">' + rich(t(f.company, lang)) + ' <span class="hint">' + rich(t(f.optional, lang)) + '</span></label><input id="d-soc" name="societe" autocomplete="organization"></div>' +
+            '<div class="field"><label for="d-mail">' + rich(t(f.email, lang)) + '</label><input id="d-mail" name="E-mail" type="email" autocomplete="email"></div>' +
+            '<div class="field"><label for="d-soc">' + rich(t(f.company, lang)) + ' <span class="hint">' + rich(t(f.optional, lang)) + '</span></label><input id="d-soc" name="Societe" autocomplete="organization"></div>' +
           "</div>" +
           '<div class="row2">' +
-            '<div class="field"><label for="d-ville">' + rich(t(f.city, lang)) + '</label><input id="d-ville" name="ville" autocomplete="address-level2"></div>' +
-            '<div class="field"><label for="d-type">' + rich(t(f.siteType, lang)) + '</label><select id="d-type" name="typesite">' + siteOpts + "</select></div>" +
+            '<div class="field"><label for="d-ville">' + rich(t(f.city, lang)) + '</label><input id="d-ville" name="Ville" autocomplete="address-level2"></div>' +
+            '<div class="field"><label for="d-type">' + rich(t(f.siteType, lang)) + '</label><select id="d-type" name="Type de site">' + siteOpts + "</select></div>" +
           "</div>" +
           '<div class="field"><span class="lbl">' + rich(t(f.systems, lang)) + '</span><div class="checks">' + checks + '</div><p class="hint">' + rich(t(f.systemsHint, lang)) + "</p></div>" +
-          '<div class="field"><label for="d-delai">' + rich(t(f.timing, lang)) + '</label><select id="d-delai" name="delai">' + timeOpts + "</select></div>" +
-          '<div class="field"><label for="d-msg">' + rich(t(f.message, lang)) + '</label><textarea id="d-msg" name="message" required></textarea></div>' +
+          '<div class="field"><label for="d-delai">' + rich(t(f.timing, lang)) + '</label><select id="d-delai" name="Delai">' + timeOpts + "</select></div>" +
+          '<div class="field"><label for="d-msg">' + rich(t(f.message, lang)) + '</label><textarea id="d-msg" name="Message" required></textarea></div>' +
           '<button class="btn btn-primary" type="submit">' + rich(t(f.submit, lang)) + ic("arrow") + "</button>" +
           '<p class="form-status" id="devis-status" role="status" aria-live="polite"></p>' +
           '<p class="form-note">' + rich(t(f.note, lang)) + "</p>" +
@@ -354,75 +359,70 @@
   function wireDevis() {
     var form = document.getElementById("devis-form");
     if (!form) return;
+    var page = C.pages.devis[lang] || C.pages.devis.fr;
+    var blk = page.blocks.filter(function (x) { return x.type === "devis"; })[0];
+    var f = blk.form;
+    var status = document.getElementById("devis-status");
+    var btn = form.querySelector('button[type="submit"]');
+    var next = location.origin + location.pathname + "?lang=" + lang + "&envoi=ok";
+    var subj = form.querySelector('[name="_subject"]');
+    var nx = form.querySelector('[name="_next"]');
+    if (subj) subj.value = t(f.emailSubject, lang);
+    if (nx) nx.value = next;
+    if (new URLSearchParams(location.search).get("envoi") === "ok") {
+      status.textContent = t(f.sent, lang);
+      form.reset();
+    }
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var page = C.pages.devis[lang] || C.pages.devis.fr;
-      var blk = page.blocks.filter(function (x) { return x.type === "devis"; })[0];
-      var f = blk.form;
-      var status = document.getElementById("devis-status");
       var data = new FormData(form);
       var get = function (k) { return (data.get(k) || "").toString().trim(); };
-      var systems = data.getAll("systemes").map(function (v) { return v.toString(); });
       var missing = [];
-      if (!get("nom")) missing.push(t(f.name, lang));
-      if (!get("tel")) missing.push(t(f.phone, lang));
-      if (!get("message")) missing.push(t(f.message, lang));
+      if (!get("Nom")) missing.push(t(f.name, lang));
+      if (!get("Telephone")) missing.push(t(f.phone, lang));
+      if (!get("Message")) missing.push(t(f.message, lang));
       if (missing.length) { status.textContent = t(f.errorRequired, lang) + " " + missing.join(", "); return; }
-      var lines = [
-        t(f.emailBodyIntro, lang),
-        "",
-        t(f.name, lang) + " : " + get("nom"),
-        t(f.phone, lang) + " : " + get("tel"),
-        get("email") ? t(f.email, lang) + " : " + get("email") : "",
-        get("societe") ? t(f.company, lang) + " : " + get("societe") : "",
-        get("ville") ? t(f.city, lang) + " : " + get("ville") : "",
-        t(f.siteType, lang) + " : " + get("typesite"),
-        t(f.systems, lang) + " : " + (systems.length ? systems.join(", ") : "-"),
-        t(f.timing, lang) + " : " + get("delai"),
-        "",
-        get("message")
-      ].filter(function (l) { return l !== ""; }).join("\n");
-      var url = "mailto:" + C.site.contact.email +
-        "?subject=" + encodeURIComponent(t(f.emailSubject, lang)) +
-        "&body=" + encodeURIComponent(lines);
-      var btn = form.querySelector('button[type="submit"]');
-      var payload = {
-        _subject: t(f.emailSubject, lang),
-        _template: "table",
-        _captcha: "false",
-        _honey: "",
-        "Nom": get("nom"),
-        "Societe": get("societe"),
-        "Telephone": get("tel"),
-        "E-mail": get("email"),
-        "Ville": get("ville"),
-        "Type de site": get("typesite"),
-        "Domaines": systems.join(", "),
-        "Delai": get("delai"),
-        "Message": get("message")
+
+      var payload = {};
+      data.forEach(function (v, k) {
+        if (k.charAt(0) === "_" || v === "") return;
+        payload[k] = payload[k] ? payload[k] + ", " + v : v;
+      });
+      payload._subject = t(f.emailSubject, lang);
+      payload._template = "table";
+      payload._captcha = "false";
+
+      var sent = false;
+      var postNatively = function () {
+        if (sent) return;
+        sent = true;
+        form.submit();
       };
-      var fallback = function () {
-        status.textContent = t(f.fallback, lang);
-        window.location.href = url;
-      };
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); postNatively(); }, 7000);
+
       if (btn) btn.disabled = true;
       status.textContent = t(f.sending, lang);
-      fetch("https://formsubmit.co/ajax/" + C.site.contact.email, {
+      fetch("https://formsubmit.co/ajax/dfd2bfb6bbe36637c7f46081b21713ed", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
+        headers: { "Accept": "application/json" },
+        body: new URLSearchParams(payload),
+        signal: ctrl ? ctrl.signal : undefined
       })
         .then(function (r) { return r.json().catch(function () { return { success: false }; }); })
         .then(function (d) {
+          clearTimeout(timer);
+          if (sent) return;
           if (d && (d.success === true || d.success === "true")) {
+            sent = true;
             status.textContent = t(f.sent, lang);
             form.reset();
+            if (btn) btn.disabled = false;
           } else {
-            fallback();
+            postNatively();
           }
         })
-        .catch(fallback)
-        .then(function () { if (btn) btn.disabled = false; });
+        .catch(function () { clearTimeout(timer); postNatively(); });
     });
   }
 
