@@ -54,11 +54,9 @@ pas de certification, pas d'avis client, pas d'années d'expérience.
 
 ## Le formulaire
 
-Pas de serveur : à l'envoi, le formulaire compose un e-mail pré-rempli vers
-`yacinezarrikh193@gmail.com` dans le logiciel de messagerie du visiteur.
-Si l'on veut un envoi direct sans passer par la messagerie, il faut un petit service
-(Formspree, Netlify Forms, ou un script PHP chez l'hébergeur) et changer la fin de
-`wireForm()` dans `app.js`.
+La demande ne part pas automatiquement. Le formulaire prépare un e-mail prérempli vers `yacinezarrikh193@gmail.com`; le visiteur doit vérifier le brouillon puis appuyer sur Envoyer. Si aucune messagerie ne s’ouvre, le texte peut être copié et envoyé manuellement.
+
+Le mode FormSubmit reste disponible dans `assets/js/app.js` mais est désactivé par défaut. Ne mettre `FORM_SUBMIT_ACTIVE` à `true` qu’après confirmation de l’activation par le propriétaire. Une fois activé et utilisé, FormSubmit peut envoyer les demandes sans dépendre du logiciel de messagerie du visiteur.
 
 ## Admin
 
