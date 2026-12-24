@@ -61,6 +61,8 @@
   };
   var href = function (p) { return base + p; };
   var lang = "fr";
+  // Enable only after the FormSubmit activation has been verified.
+  var FORM_SUBMIT_ACTIVE = false;
 
   function detectLang() {
     var q = new URLSearchParams(location.search).get("lang");
@@ -233,6 +235,9 @@
 
     devis: function (b) {
       var f = b.form, ct = C.site.contact;
+      var introText = FORM_SUBMIT_ACTIVE ? t(f.autoIntro, lang) : t(f.intro, lang);
+      var noteText = FORM_SUBMIT_ACTIVE ? t(f.autoNote, lang) : t(f.note, lang);
+      var submitText = FORM_SUBMIT_ACTIVE ? t(f.autoSubmit, lang) : t(f.submit, lang);
       var siteOpts = f.siteTypes.map(function (s) { return "<option>" + esc(t(s, lang)) + "</option>"; }).join("");
       var timeOpts = f.timings.map(function (s) { return "<option>" + esc(t(s, lang)) + "</option>"; }).join("");
       var checks = C.services.map(function (s) {
@@ -240,14 +245,9 @@
         return '<label class="check"><input type="checkbox" name="Domaines" value="' + n + '"><span>' + n + "</span></label>";
       }).join("");
       return '<section class="sec"><div class="wrap contact-grid">' +
-        '<form class="form" id="devis-form" novalidate method="post" action="https://formsubmit.co/dfd2bfb6bbe36637c7f46081b21713ed">' +
-          '<input type="hidden" name="_subject" value="">' +
-          '<input type="hidden" name="_template" value="table">' +
-          '<input type="hidden" name="_captcha" value="false">' +
-          '<input type="hidden" name="_next" value="">' +
-          '<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+        '<form class="form" id="devis-form" novalidate>' +
           "<h2>" + rich(t(f.title, lang)) + "</h2>" +
-          '<p class="form-note">' + rich(t(f.intro, lang)) + "</p>" +
+          '<p class="form-note">' + rich(introText) + "</p>" +
           '<div class="row2">' +
             '<div class="field"><label for="d-nom">' + rich(t(f.name, lang)) + '</label><input id="d-nom" name="Nom" autocomplete="name" required></div>' +
             '<div class="field"><label for="d-tel">' + rich(t(f.phone, lang)) + '</label><input id="d-tel" name="Telephone" type="tel" autocomplete="tel" inputmode="tel" required></div>' +
@@ -263,10 +263,20 @@
           '<div class="field"><span class="lbl">' + rich(t(f.systems, lang)) + '</span><div class="checks">' + checks + '</div><p class="hint">' + rich(t(f.systemsHint, lang)) + "</p></div>" +
           '<div class="field"><label for="d-delai">' + rich(t(f.timing, lang)) + '</label><select id="d-delai" name="Delai">' + timeOpts + "</select></div>" +
           '<div class="field"><label for="d-msg">' + rich(t(f.message, lang)) + '</label><textarea id="d-msg" name="Message" required></textarea></div>' +
-          '<button class="btn btn-primary" type="submit">' + rich(t(f.submit, lang)) + ic("arrow") + "</button>" +
+          '<button class="btn btn-primary" type="submit" disabled>' + rich(submitText) + ic("arrow") + "</button>" +
           '<p class="form-status" id="devis-status" role="status" aria-live="polite"></p>' +
-          '<p class="form-note">' + rich(t(f.note, lang)) + "</p>" +
-          '<p class="form-note">' + rich(t(f.directLabel, lang)) + ' <a dir="ltr" href="mailto:' + esc(ct.email) + '">' + esc(ct.email) + "</a></p>" +
+          '<p class="form-note">' + rich(noteText) + "</p>" +
+          '<div class="draft-panel" id="devis-draft-panel" hidden>' +
+            "<h3>" + rich(t(f.draftTitle, lang)) + "</h3>" +
+            '<p class="form-note">' + rich(t(f.success, lang)) + "</p>" +
+            '<div class="cta-row" style="margin:0">' +
+              '<a class="btn btn-primary" id="devis-draft-link" href="#">' + rich(t(f.openDraft, lang)) + "</a>" +
+              '<button class="btn btn-ghost" id="devis-copy-button" type="button">' + rich(t(f.copyRequest, lang)) + "</button>" +
+            "</div>" +
+            '<p class="form-note">' + rich(t(f.fallback, lang)) + "</p>" +
+            '<div class="field"><label for="devis-copy-text">' + rich(t(f.copyLabel, lang)) + '</label><textarea id="devis-copy-text" rows="8" readonly dir="auto"></textarea></div>' +
+            '<p class="form-note">' + rich(t(f.directLabel, lang)) + ' <a dir="ltr" href="mailto:' + esc(ct.email) + '">' + esc(ct.email) + "</a></p>" +
+          "</div>" +
         "</form>" +
         '<aside class="info">' +
           '<div class="info-item">' + ic("phone") + "<div><span>" + rich(t(b.labels.phone, lang)) + "</span><a href=\"tel:" + esc(ct.phoneRaw) + "\">" + esc(ct.phoneDisplay) + "</a><p dir=\"ltr\" style=\"font-size:13px;color:var(--muted)\">" + esc(ct.phoneIntl) + "</p></div></div>" +
@@ -364,18 +374,31 @@
     var blk = page.blocks.filter(function (x) { return x.type === "devis"; })[0];
     var f = blk.form;
     var status = document.getElementById("devis-status");
+    var panel = document.getElementById("devis-draft-panel");
+    var emailLink = document.getElementById("devis-draft-link");
+    var copyText = document.getElementById("devis-copy-text");
+    var copyButton = document.getElementById("devis-copy-button");
     var btn = form.querySelector('button[type="submit"]');
+    // Keep the hosted path available, but do not use it until the owner has confirmed activation.
+    var formSubmitEndpoint = "https://formsubmit.co/dfd2bfb6bbe36637c7f46081b21713ed";
     var next = location.origin + location.pathname + "?lang=" + lang + "&envoi=ok";
-    var subj = form.querySelector('[name="_subject"]');
-    var nx = form.querySelector('[name="_next"]');
-    if (subj) subj.value = t(f.emailSubject, lang);
-    if (nx) nx.value = next;
-    if (new URLSearchParams(location.search).get("envoi") === "ok") {
+    function setHidden(name, value) {
+      var input = form.querySelector('[name="' + name + '"]');
+      if (!input) {
+        input = document.createElement("input");
+        input.type = "hidden";
+        input.name = name;
+        form.appendChild(input);
+      }
+      input.value = value;
+    }
+    if (FORM_SUBMIT_ACTIVE && new URLSearchParams(location.search).get("envoi") === "ok") {
       status.textContent = t(f.sent, lang);
       form.reset();
     }
     form.addEventListener("submit", function (ev) {
-      if (form.getAttribute("data-sending") === "true") { ev.preventDefault(); return; }
+      ev.preventDefault();
+      if (form.getAttribute("data-sending") === "true") return;
       var data = new FormData(form);
       var get = function (k) { return (data.get(k) || "").toString().trim(); };
       var missing = [];
@@ -383,16 +406,67 @@
       if (!get("Telephone")) missing.push(t(f.phone, lang));
       if (!get("Message")) missing.push(t(f.message, lang));
       if (missing.length) {
-        ev.preventDefault();
         status.textContent = t(f.errorRequired, lang) + " " + missing.join(", ");
         return;
       }
-      form.setAttribute("data-sending", "true");
-      if (btn) btn.disabled = true;
-      status.textContent = t(f.sending, lang);
-      if (subj) subj.value = t(f.emailSubject, lang);
-      if (nx) nx.value = next;
+      if (FORM_SUBMIT_ACTIVE) {
+        form.setAttribute("data-sending", "true");
+        if (btn) btn.disabled = true;
+        status.textContent = t(f.sending, lang);
+        form.setAttribute("method", "post");
+        form.setAttribute("action", formSubmitEndpoint);
+        setHidden("_subject", t(f.emailSubject, lang));
+        setHidden("_template", "table");
+        setHidden("_captcha", "false");
+        setHidden("_next", next);
+        setHidden("_honey", "");
+        form.submit();
+        return;
+      }
+      var domains = data.getAll("Domaines").map(function (v) { return String(v).trim(); }).filter(Boolean);
+      var lines = [
+        t(f.emailBodyIntro, lang),
+        "",
+        t(f.name, lang) + " : " + get("Nom"),
+        t(f.phone, lang) + " : " + get("Telephone"),
+        get("E-mail") ? t(f.email, lang) + " : " + get("E-mail") : "",
+        get("Societe") ? t(f.company, lang) + " : " + get("Societe") : "",
+        get("Ville") ? t(f.city, lang) + " : " + get("Ville") : "",
+        t(f.siteType, lang) + " : " + get("Type de site"),
+        t(f.systems, lang) + " : " + (domains.length ? domains.join(", ") : "—"),
+        t(f.timing, lang) + " : " + get("Delai"),
+        "",
+        t(f.message, lang) + " :",
+        get("Message")
+      ].filter(function (line) { return line !== ""; }).join("\n");
+      var mailto = "mailto:" + C.site.contact.email +
+        "?subject=" + encodeURIComponent(t(f.emailSubject, lang)) +
+        "&body=" + encodeURIComponent(lines);
+      if (copyText) copyText.value = lines;
+      if (emailLink) emailLink.href = mailto;
+      if (panel) {
+        panel.hidden = false;
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      status.textContent = t(f.readyStatus, lang);
     });
+    if (btn) btn.disabled = false;
+    if (copyButton && copyText) {
+      copyButton.addEventListener("click", function () {
+        function showManualCopy() {
+          copyText.focus();
+          copyText.select();
+          status.textContent = t(f.copyManual, lang);
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(copyText.value).then(function () {
+            status.textContent = t(f.copied, lang);
+          }).catch(showManualCopy);
+        } else {
+          showManualCopy();
+        }
+      });
+    }
   }
 
   /* ---------- rendu ---------- */
