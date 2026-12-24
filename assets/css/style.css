@@ -274,6 +274,9 @@ html[dir="rtl"] .scope span{line-height:1.8;font-size:14.5px}
 @media (max-width:560px){.row2{grid-template-columns:1fr}}
 .form-note{font-size:12.5px;color:var(--muted);line-height:1.55}
 .form-status{font-size:13.5px;color:var(--accent);min-height:1.2em}
+.draft-panel{display:grid;gap:14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-1);padding:clamp(18px,2.4vw,26px)}
+.draft-panel[hidden]{display:none}
+.draft-panel h3{font-size:18px}
 .info{display:flex;flex-direction:column;gap:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-1);padding:clamp(20px,2.4vw,26px)}
 .info-item{display:flex;gap:12px;align-items:flex-start}
 .info-item svg{width:17px;height:17px;color:var(--accent);flex:0 0 17px;margin-block-start:4px}
