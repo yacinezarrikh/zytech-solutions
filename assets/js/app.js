@@ -94,6 +94,9 @@
             '<button type="button" data-lang="en" aria-pressed="' + (lang === "en") + '">EN</button>' +
           "</span>" +
         "</nav>" +
+        '<a class="hdr-app" href="' + esc(C.site.proDevisUrl) + '" target="_blank" rel="noopener noreferrer" title="' + esc(t(ui.proDevis.navTitle, lang)) + '">' +
+          "<span>" + esc(t(ui.proDevis.navLabel, lang)) + "</span>" + ic("arrow") +
+        "</a>" +
         '<button class="theme-btn" type="button" data-theme-toggle aria-label="' + esc(t(ui.themeToggle, lang)) + '">' + ic(theme() === "dark" ? "sun" : "moon") + "</button>" +
       "</div></header>";
   }
@@ -285,6 +288,21 @@
           '<div class="info-item">' + ic("clock") + "<div><span>" + rich(t(b.labels.hours, lang)) + "</span><p>" + rich(t(ct.hours, lang)) + "</p></div></div>" +
         "</aside>" +
       "</div></section>";
+    },
+
+    appPromo: function (b) {
+      return '<div class="wrap app-promo-wrap"><section class="app-promo" id="pro-devis">' +
+        '<div class="app-promo-copy">' +
+          '<span class="eyebrow">' + rich(t(b.eyebrow, lang)) + "</span>" +
+          "<h2>" + rich(t(b.title, lang)) + "</h2>" +
+          '<p class="app-promo-text">' + rich(t(b.text, lang)) + "</p>" +
+          '<p class="app-promo-compare">' + rich(t(b.compare, lang)) + "</p>" +
+        "</div>" +
+        '<div class="app-promo-cta">' +
+          '<a class="btn btn-primary" href="' + esc(C.site.proDevisUrl) + '" target="_blank" rel="noopener noreferrer">' + rich(t(b.button, lang)) + ic("arrow") + "</a>" +
+          '<p class="app-promo-hint">' + rich(t(b.hint, lang)) + "</p>" +
+        "</div>" +
+      "</section></div>";
     },
 
     phead: function (b) {
