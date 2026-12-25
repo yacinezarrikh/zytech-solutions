@@ -17,7 +17,8 @@
         "ar": "بموعد مسبق",
         "en": "By appointment"
       }
-    }
+    },
+    "proDevisUrl": "https://yacinezarrikh.github.io/pro-devis/"
   },
   "ui": {
     "skip": {
@@ -75,6 +76,18 @@
         "fr": "Résultat",
         "ar": "النتيجة",
         "en": "Result"
+      }
+    },
+    "proDevis": {
+      "navLabel": {
+        "fr": "PRO DEVIS",
+        "ar": "PRO DEVIS",
+        "en": "PRO DEVIS"
+      },
+      "navTitle": {
+        "fr": "Construire et télécharger votre devis dans l'application PRO DEVIS (nouvel onglet)",
+        "ar": "أنشئ عرض السعر ونزّله في تطبيق PRO DEVIS (يُفتح في تبويب جديد)",
+        "en": "Build and download your quote in the PRO DEVIS app (opens in a new tab)"
       }
     },
     "footer": {
@@ -3751,6 +3764,39 @@
             "lead": "Dites-nous ce que vous voulez équiper, où, et pour quand. Nous répondons par une visite technique, puis par un devis qui détaille le matériel, la pose et les délais."
           },
           {
+            "type": "appPromo",
+            "eyebrow": {
+              "fr": "Devis immédiat",
+              "ar": "عرض سعر فوري",
+              "en": "Instant quote"
+            },
+            "title": {
+              "fr": "Faites votre devis vous-même, tout de suite.",
+              "ar": "أنشئ عرض السعر بنفسك، الآن.",
+              "en": "Build your quote yourself, right now."
+            },
+            "text": {
+              "fr": "PRO DEVIS est une application gratuite de devis : vous ajoutez les lignes depuis vos produits, la TVA et les totaux se calculent, et vous exportez le devis en PDF pour le garder. Sans compte, en français, en arabe et en anglais.",
+              "ar": "PRO DEVIS تطبيق مجاني لإعداد عروض الأسعار: تضيف البنود من منتجاتك، وتُحسب الضريبة والمجاميع، ثم تُصدّر عرض السعر PDF وتحتفظ به. بدون حساب، بالفرنسية والعربية والإنجليزية.",
+              "en": "PRO DEVIS is a free quotation app: you add the lines from your products, it works out the VAT and the totals, and you export the quote as a PDF you keep. No account, in French, Arabic and English."
+            },
+            "compare": {
+              "fr": "Le formulaire ci-dessous est une demande adressée à ZY Tech : nous vous rappelons, nous faisons une visite technique, puis nous envoyons notre devis détaillé. Utilisez PRO DEVIS si vous voulez un devis chiffré tout de suite.",
+              "ar": "الاستمارة أسفله طلب يصل إلى ZY Tech: نتصل بك، نقوم بزيارة تقنية، ثم نرسل عرض سعر مفصّلاً. استعمل PRO DEVIS إذا أردت عرض سعر مُسعّرًا فورًا.",
+              "en": "The form below is a request that comes to ZY Tech: we call you back, do a site survey, then send you our own detailed quote. Use PRO DEVIS if you want a priced quote straight away."
+            },
+            "button": {
+              "fr": "Ouvrir PRO DEVIS",
+              "ar": "افتح PRO DEVIS",
+              "en": "Open PRO DEVIS"
+            },
+            "hint": {
+              "fr": "S'ouvre dans un nouvel onglet.",
+              "ar": "يُفتح في تبويب جديد.",
+              "en": "Opens in a new tab."
+            }
+          },
+          {
             "type": "devis",
             "labels": {
               "phone": "Téléphone",
@@ -3858,6 +3904,39 @@
             "lead": "قل لنا ما تريد تجهيزه، وأين، وإلى متى. نرد بزيارة تقنية، ثم بعرض يفصّل المعدات والتركيب والمدد."
           },
           {
+            "type": "appPromo",
+            "eyebrow": {
+              "fr": "Devis immédiat",
+              "ar": "عرض سعر فوري",
+              "en": "Instant quote"
+            },
+            "title": {
+              "fr": "Faites votre devis vous-même, tout de suite.",
+              "ar": "أنشئ عرض السعر بنفسك، الآن.",
+              "en": "Build your quote yourself, right now."
+            },
+            "text": {
+              "fr": "PRO DEVIS est une application gratuite de devis : vous ajoutez les lignes depuis vos produits, la TVA et les totaux se calculent, et vous exportez le devis en PDF pour le garder. Sans compte, en français, en arabe et en anglais.",
+              "ar": "PRO DEVIS تطبيق مجاني لإعداد عروض الأسعار: تضيف البنود من منتجاتك، وتُحسب الضريبة والمجاميع، ثم تُصدّر عرض السعر PDF وتحتفظ به. بدون حساب، بالفرنسية والعربية والإنجليزية.",
+              "en": "PRO DEVIS is a free quotation app: you add the lines from your products, it works out the VAT and the totals, and you export the quote as a PDF you keep. No account, in French, Arabic and English."
+            },
+            "compare": {
+              "fr": "Le formulaire ci-dessous est une demande adressée à ZY Tech : nous vous rappelons, nous faisons une visite technique, puis nous envoyons notre devis détaillé. Utilisez PRO DEVIS si vous voulez un devis chiffré tout de suite.",
+              "ar": "الاستمارة أسفله طلب يصل إلى ZY Tech: نتصل بك، نقوم بزيارة تقنية، ثم نرسل عرض سعر مفصّلاً. استعمل PRO DEVIS إذا أردت عرض سعر مُسعّرًا فورًا.",
+              "en": "The form below is a request that comes to ZY Tech: we call you back, do a site survey, then send you our own detailed quote. Use PRO DEVIS if you want a priced quote straight away."
+            },
+            "button": {
+              "fr": "Ouvrir PRO DEVIS",
+              "ar": "افتح PRO DEVIS",
+              "en": "Open PRO DEVIS"
+            },
+            "hint": {
+              "fr": "S'ouvre dans un nouvel onglet.",
+              "ar": "يُفتح في تبويب جديد.",
+              "en": "Opens in a new tab."
+            }
+          },
+          {
             "type": "devis",
             "labels": {
               "phone": "الهاتف",
@@ -3963,6 +4042,39 @@
             "eyebrow": "Quote request",
             "title": "A detailed quote, line by line.",
             "lead": "Tell us what you want equipped, where, and by when. We answer with a site survey, then with a quote that sets out the equipment, the installation and the lead times."
+          },
+          {
+            "type": "appPromo",
+            "eyebrow": {
+              "fr": "Devis immédiat",
+              "ar": "عرض سعر فوري",
+              "en": "Instant quote"
+            },
+            "title": {
+              "fr": "Faites votre devis vous-même, tout de suite.",
+              "ar": "أنشئ عرض السعر بنفسك، الآن.",
+              "en": "Build your quote yourself, right now."
+            },
+            "text": {
+              "fr": "PRO DEVIS est une application gratuite de devis : vous ajoutez les lignes depuis vos produits, la TVA et les totaux se calculent, et vous exportez le devis en PDF pour le garder. Sans compte, en français, en arabe et en anglais.",
+              "ar": "PRO DEVIS تطبيق مجاني لإعداد عروض الأسعار: تضيف البنود من منتجاتك، وتُحسب الضريبة والمجاميع، ثم تُصدّر عرض السعر PDF وتحتفظ به. بدون حساب، بالفرنسية والعربية والإنجليزية.",
+              "en": "PRO DEVIS is a free quotation app: you add the lines from your products, it works out the VAT and the totals, and you export the quote as a PDF you keep. No account, in French, Arabic and English."
+            },
+            "compare": {
+              "fr": "Le formulaire ci-dessous est une demande adressée à ZY Tech : nous vous rappelons, nous faisons une visite technique, puis nous envoyons notre devis détaillé. Utilisez PRO DEVIS si vous voulez un devis chiffré tout de suite.",
+              "ar": "الاستمارة أسفله طلب يصل إلى ZY Tech: نتصل بك، نقوم بزيارة تقنية، ثم نرسل عرض سعر مفصّلاً. استعمل PRO DEVIS إذا أردت عرض سعر مُسعّرًا فورًا.",
+              "en": "The form below is a request that comes to ZY Tech: we call you back, do a site survey, then send you our own detailed quote. Use PRO DEVIS if you want a priced quote straight away."
+            },
+            "button": {
+              "fr": "Ouvrir PRO DEVIS",
+              "ar": "افتح PRO DEVIS",
+              "en": "Open PRO DEVIS"
+            },
+            "hint": {
+              "fr": "S'ouvre dans un nouvel onglet.",
+              "ar": "يُفتح في تبويب جديد.",
+              "en": "Opens in a new tab."
+            }
           },
           {
             "type": "devis",
