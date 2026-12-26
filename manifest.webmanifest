@@ -1,0 +1,33 @@
+{
+  "name": "ZY Tech Solutions",
+  "short_name": "ZY Tech",
+  "description": "Étude, installation et maintenance des systèmes de sécurité, de réseau et d'énergie des bâtiments professionnels au Maroc.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "/zytech-solutions/",
+  "scope": "/zytech-solutions/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f7f6",
+  "theme_color": "#080c10",
+  "icons": [
+    {
+      "src": "/zytech-solutions/assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/zytech-solutions/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/zytech-solutions/assets/img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
