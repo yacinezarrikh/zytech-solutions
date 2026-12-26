@@ -154,9 +154,9 @@
       '<div class="ftr-top">' +
         '<div class="ftr-brand"><a class="brand" href="' + href("index.html") + '"><span class="mark">' + ic("shield") + "</span><span><b>" + esc(C.site.name) + "</b></span></a>" +
           "<p>" + rich(t(f.blurb, lang)) + "</p></div>" +
-        "<div><h4>" + rich(t(f.colServices, lang)) + "</h4><ul>" + svc + "</ul></div>" +
-        "<div><h4>" + rich(t(f.colSite, lang)) + "</h4><ul>" + links + "</ul></div>" +
-        "<div><h4>" + rich(t(f.colContact, lang)) + "</h4><ul>" +
+        "<div><h3>" + rich(t(f.colServices, lang)) + "</h3><ul>" + svc + "</ul></div>" +
+        "<div><h3>" + rich(t(f.colSite, lang)) + "</h3><ul>" + links + "</ul></div>" +
+        "<div><h3>" + rich(t(f.colContact, lang)) + "</h3><ul>" +
           "<li><a href=\"tel:" + esc(ct.phoneRaw) + "\">" + esc(ct.phoneDisplay) + "</a></li>" +
           "<li><a href=\"" + waUrl() + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + esc(t(C.ui.wa.label, lang)) + "</a></li>" +
           "<li><a dir=\"ltr\" href=\"mailto:" + esc(ct.email) + "\">" + esc(ct.email) + "</a></li>" +
