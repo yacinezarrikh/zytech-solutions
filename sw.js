@@ -2,7 +2,7 @@
    Objectif : le site reste consultable hors ligne (un visiteur dans un bâtiment sans réseau),
    sans servir une version périmée : les pages passent par le réseau d'abord, les fichiers
    (CSS/JS/icônes) sortent du cache et se mettent à jour en arrière-plan. */
-const VERSION = "zy-2026-12-26-3";
+const VERSION = "zy-2026-12-26-4";
 const BASE = new URL(self.registration.scope).pathname;
 const SHELL = [
   BASE,
