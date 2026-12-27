@@ -418,116 +418,7 @@ window.ZY_CONTENT = {
       }
     }
   ],
-  "cases": [
-    {
-      "sector": {
-        "fr": "Industrie",
-        "ar": "الصناعة",
-        "en": "Industry"
-      },
-      "title": {
-        "fr": "Site industriel, trois bâtiments",
-        "ar": "موقع صناعي، ثلاثة مبانٍ",
-        "en": "Industrial site, three buildings"
-      },
-      "problem": {
-        "fr": "Caméras analogiques hors service depuis des mois, et aucune trace des entrées de camions sur le site.",
-        "ar": "كاميرات قديمة معطّلة منذ أشهر، ولا أي أثر لدخول الشاحنات إلى الموقع.",
-        "en": "Analogue cameras out of service for months, and no record of trucks entering the site."
-      },
-      "installed": {
-        "fr": "Caméras IP sur les quais et les accès, enregistreur à disque redondant, contrôle d'accès du portail poids lourds.",
-        "ar": "كاميرات IP على الأرصفة والمداخل، مسجّل بقرص احتياطي، وتحكم في دخول بوابة الشاحنات.",
-        "en": "IP cameras on the loading bays and access points, a recorder with redundant disks, access control on the truck gate."
-      },
-      "outcome": {
-        "fr": "[[Résultat réel à compléter : délai de pose, disponibilité, incidents évités]]",
-        "ar": "[[النتيجة الحقيقية تُكمَل: مدة التركيب، نسبة الاشتغال، الحوادث التي تم تجنبها]]",
-        "en": "[[Real result to complete: installation time, availability, incidents avoided]]"
-      }
-    },
-    {
-      "sector": {
-        "fr": "Commerce",
-        "ar": "التجارة",
-        "en": "Retail"
-      },
-      "title": {
-        "fr": "Quatre points de vente, une seule vision",
-        "ar": "أربعة متاجر، رؤية واحدة",
-        "en": "Four stores, one view"
-      },
-      "problem": {
-        "fr": "Chaque magasin gérait ses caméras séparément ; le gérant n'avait aucun moyen de vérifier une journée de caisse.",
-        "ar": "كل متجر يدير كاميراته على حدة، ولم يكن للمسؤول أي وسيلة للتحقق من يومية الصندوق.",
-        "en": "Each store managed its cameras separately; the manager had no way to check a day at the till."
-      },
-      "installed": {
-        "fr": "Une caméra par caisse et par réserve, enregistrement local dans chaque magasin, consultation à distance pour le gérant.",
-        "ar": "كاميرا عند كل صندوق وفي كل مخزن، تسجيل محلي في كل متجر، ومشاهدة عن بعد للمسؤول.",
-        "en": "One camera per till and per stockroom, local recording in each store, remote viewing for the manager."
-      },
-      "outcome": {
-        "fr": "[[Résultat réel à compléter : écart de caisse, temps de recherche d'une séquence]]",
-        "ar": "[[النتيجة الحقيقية تُكمَل: فرق الصندوق، وقت الوصول إلى تسجيل معيّن]]",
-        "en": "[[Real result to complete: till discrepancy, time to find a clip]]"
-      }
-    },
-    {
-      "sector": {
-        "fr": "Résidentiel",
-        "ar": "السكن",
-        "en": "Residential"
-      },
-      "title": {
-        "fr": "Résidence fermée, 24 logements",
-        "ar": "إقامة مغلقة، 24 مسكنًا",
-        "en": "Gated residence, 24 homes"
-      },
-      "problem": {
-        "fr": "Portail laissé ouvert en permanence, va-et-vient de véhicules et aucun suivi des visiteurs.",
-        "ar": "بوابة تُترك مفتوحة دائمًا، حركة سيارات متواصلة، ولا أي تتبع للزوار.",
-        "en": "The gate was left permanently open, vehicles came and went, and visitors were never logged."
-      },
-      "installed": {
-        "fr": "Interphonie vidéo par logement, gâche électrique, motorisation du portail, caméras à l'entrée et au parking.",
-        "ar": "اتصال مرئي في كل مسكن، قفل كهربائي، تحريك البوابة بمحرك، وكاميرات عند المدخل والمرآب.",
-        "en": "Video entry for each home, electric strike, gate motorisation, cameras at the entrance and the car park."
-      },
-      "outcome": {
-        "fr": "[[Résultat réel à compléter : passages enregistrés, appels de nuit traités]]",
-        "ar": "[[النتيجة الحقيقية تُكمَل: عدد الدخولات المسجلة، المكالمات الليلية المعالجة]]",
-        "en": "[[Real result to complete: entries recorded, night calls handled]]"
-      }
-    },
-    {
-      "sector": {
-        "fr": "Établissement scolaire",
-        "ar": "مؤسسة تعليمية",
-        "en": "School"
-      },
-      "title": {
-        "fr": "Groupe scolaire, deux bâtiments",
-        "ar": "مجموعة مدارس، مبنيان",
-        "en": "School group, two buildings"
-      },
-      "problem": {
-        "fr": "Détection incendie limitée à quelques détecteurs autonomes, issues de secours non contrôlées.",
-        "ar": "كشف الحرائق محصور في عدد قليل من الكواشف المستقلة، ومخارج النجدة غير مراقبة.",
-        "en": "Fire detection limited to a few stand-alone detectors, escape routes not monitored."
-      },
-      "installed": {
-        "fr": "Détection incendie par zones, centrale d'alarme avec report, contrôle d'accès des portails avec ouverture prioritaire à l'évacuation.",
-        "ar": "كشف حرائق بالمناطق، مركز إنذار مع إشعار، وتحكم في دخول البوابات مع فتح أولوي عند الإخلاء.",
-        "en": "Zoned fire detection, an alarm panel with forwarding, gate access control that releases on evacuation."
-      },
-      "outcome": {
-        "fr": "[[Résultat réel à compléter : exercice d'évacuation, temps d'alerte]]",
-        "ar": "[[النتيجة الحقيقية تُكمَل: تمرين الإخلاء، زمن الإنذار]]",
-        "en": "[[Real result to complete: evacuation drill, alert time]]"
-      }
-    }
-  ],
+  "cases": [],
   "pages": {
     "home": {
       "fr": {
@@ -2401,11 +2292,6 @@ window.ZY_CONTENT = {
                 "icon": "doc",
                 "title": "Adressage et séparation",
                 "text": "Plan d'adressage IP écrit, VLAN séparés pour la bureautique, les caméras et le Wi-Fi invité."
-              },
-              {
-                "icon": "check",
-                "title": "Tests et certification des liens",
-                "text": "Chaque lien mesuré, avec le résultat consigné et remis."
               }
             ]
           },
@@ -2428,7 +2314,6 @@ window.ZY_CONTENT = {
                 "items": [
                   "Le devis détaillé, par lot de câblage.",
                   "Le plan de câblage et le tableau de repérage des prises.",
-                  "Les résultats des tests de liens, lien par lien.",
                   "Le schéma d'adressage et les identifiants de la baie, à votre nom."
                 ]
               }
@@ -2497,11 +2382,6 @@ window.ZY_CONTENT = {
                 "icon": "doc",
                 "title": "العنونة والفصل",
                 "text": "مخطط عناوين IP مكتوب، وVLAN منفصلة للمكاتب والكاميرات وشبكة الزوار."
-              },
-              {
-                "icon": "check",
-                "title": "اختبار الخطوط",
-                "text": "كل خط يُقاس، والنتيجة تُدوَّن وتُسلَّم."
               }
             ]
           },
@@ -2524,7 +2404,6 @@ window.ZY_CONTENT = {
                 "items": [
                   "العرض المفصل، حسب مجموعات التمديد.",
                   "مخطط التمديد وجدول ترقيم المقابس.",
-                  "نتائج اختبار الخطوط، خطًا بخط.",
                   "مخطط العنونة وبيانات الخزانة، باسمك."
                 ]
               }
@@ -2593,11 +2472,6 @@ window.ZY_CONTENT = {
                 "icon": "doc",
                 "title": "Addressing and separation",
                 "text": "A written IP addressing plan, separate VLANs for office IT, cameras and guest Wi-Fi."
-              },
-              {
-                "icon": "check",
-                "title": "Link testing and certification",
-                "text": "Every link measured, with the result recorded and handed over."
               }
             ]
           },
@@ -2620,7 +2494,6 @@ window.ZY_CONTENT = {
                 "items": [
                   "The detailed quote, per cabling lot.",
                   "The cabling plan and the socket reference table.",
-                  "The link test results, link by link.",
                   "The addressing diagram and the cabinet credentials, in your name."
                 ]
               }
@@ -2975,7 +2848,7 @@ window.ZY_CONTENT = {
               {
                 "icon": "shield",
                 "title": "Sécurité anti-écrasement",
-                "text": "Cellules photoélectriques, bords sensibles et détection d'obstacle, réglées puis testées avec un obstacle réel."
+                "text": "Cellules photoélectriques, bords sensibles et détection d'obstacle, réglés sur le portail."
               },
               {
                 "icon": "access",
@@ -3008,7 +2881,6 @@ window.ZY_CONTENT = {
                 "items": [
                   "Le devis détaillé, avec le modèle de motorisation.",
                   "Les réglages de force et de ralentissement, notés dans le dossier.",
-                  "Le test de sécurité fait devant vous, avec un obstacle.",
                   "Les télécommandes et badges remis, avec la procédure de secours."
                 ]
               }
@@ -3071,7 +2943,7 @@ window.ZY_CONTENT = {
               {
                 "icon": "shield",
                 "title": "الحماية من الانحصار",
-                "text": "خلايا ضوئية وحواف حساسة وكشف عوائق، تُضبط ثم تُختبر بعائق حقيقي."
+                "text": "خلايا ضوئية وحواف حساسة وكشف عوائق، تُضبط على البوابة."
               },
               {
                 "icon": "access",
@@ -3104,7 +2976,6 @@ window.ZY_CONTENT = {
                 "items": [
                   "العرض المفصل مع طراز المحرك.",
                   "ضبط القوة والتبطيء، مدوَّن في الملف.",
-                  "اختبار السلامة أمامك، بعائق حقيقي.",
                   "أجهزة التحكم والبطاقات مسلَّمة، مع إجراء الفتح اليدوي."
                 ]
               }
@@ -3167,7 +3038,7 @@ window.ZY_CONTENT = {
               {
                 "icon": "shield",
                 "title": "Anti-crush safety",
-                "text": "Photoelectric cells, sensitive edges and obstacle detection, set up and then tested with a real obstacle."
+                "text": "Photoelectric cells, sensitive edges and obstacle detection, set up on the gate."
               },
               {
                 "icon": "access",
@@ -3200,7 +3071,6 @@ window.ZY_CONTENT = {
                 "items": [
                   "The detailed quote, with the motorisation model.",
                   "The force and slow-down settings, noted in the file.",
-                  "The safety test carried out in front of you, with an obstacle.",
                   "The remotes and badges handed over, with the emergency procedure."
                 ]
               }
@@ -3255,7 +3125,7 @@ window.ZY_CONTENT = {
               {
                 "icon": "shield",
                 "title": "Sauvegarde et restauration",
-                "text": "Une sauvegarde n'existe que si la restauration a été essayée : nous la testons et consignons le résultat."
+                "text": "Sauvegarde des postes et des serveurs, et restauration des données en cas de besoin."
               },
               {
                 "icon": "mail",
@@ -3297,7 +3167,7 @@ window.ZY_CONTENT = {
                 "title": "Ce que vous recevez",
                 "items": [
                   "L'inventaire du parc et des comptes.",
-                  "Le plan de sauvegarde, avec la date et le résultat du test de restauration.",
+                  "Le plan de sauvegarde, et ce qu'il couvre.",
                   "Les accès administrateur à votre nom.",
                   "Le site et le nom de domaine sous votre propriété."
                 ]
@@ -3351,7 +3221,7 @@ window.ZY_CONTENT = {
               {
                 "icon": "shield",
                 "title": "نسخ احتياطي واستعادة",
-                "text": "النسخة لا وجود لها إن لم تُجرَّب الاستعادة: نختبرها ونسجّل النتيجة."
+                "text": "نسخ احتياطي للحواسيب والخوادم، واستعادة البيانات عند الحاجة."
               },
               {
                 "icon": "mail",
@@ -3393,7 +3263,7 @@ window.ZY_CONTENT = {
                 "title": "ما تستلمه في النهاية",
                 "items": [
                   "جرد العتاد والحسابات.",
-                  "خطة النسخ الاحتياطي مع تاريخ ونتيجة اختبار الاستعادة.",
+                  "خطة النسخ الاحتياطي وما تشمله.",
                   "بيانات المدير باسمك.",
                   "الموقع واسم النطاق ملكًا لك."
                 ]
@@ -3447,7 +3317,7 @@ window.ZY_CONTENT = {
               {
                 "icon": "shield",
                 "title": "Backup and restore",
-                "text": "A backup only exists if the restore has been tried: we test it and record the result."
+                "text": "Backup of workstations and servers, and data restore when needed."
               },
               {
                 "icon": "mail",
@@ -3489,7 +3359,7 @@ window.ZY_CONTENT = {
                 "title": "What you receive",
                 "items": [
                   "The inventory of equipment and accounts.",
-                  "The backup plan, with the date and result of the restore test.",
+                  "The backup plan and what it covers.",
                   "The administrator accounts in your name.",
                   "The website and domain name owned by you."
                 ]
