@@ -560,10 +560,19 @@
   }
 
   /* ---------- rendu ---------- */
+  // La couleur de la barre du navigateur suit le thème actif, sinon elle reste sombre sur un site clair.
+  function syncThemeColor() {
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (!m) return;
+    var bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+    if (bg) m.setAttribute("content", bg);
+  }
+
   function render() {
     var html = document.documentElement;
     html.setAttribute("lang", lang);
     html.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+    syncThemeColor();
 
     var page = C.pages[pageId] || C.pages.home;
     var p = page[lang] || page.fr;
@@ -595,6 +604,7 @@
       var next = theme() === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
       try { localStorage.setItem("zy-theme", next); } catch (e) {}
+      syncThemeColor();
       tb.innerHTML = ic(next === "dark" ? "sun" : "moon");
     });
     var burger = document.querySelector(".burger");
