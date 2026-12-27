@@ -1739,7 +1739,7 @@ window.ZY_CONTENT = {
                 "items": [
                   "Le devis détaillé, zone par zone.",
                   "Le plan d'implantation des détecteurs et des déclencheurs.",
-                  "Les essais consignés, détecteur par détecteur.",
+                  "Les essais, détecteur par détecteur.",
                   "Une explication écrite de ce que fait le système en cas d'alarme."
                 ]
               }
@@ -1835,7 +1835,7 @@ window.ZY_CONTENT = {
                 "items": [
                   "العرض المفصل، منطقة بمنطقة.",
                   "مخطط توزيع الكواشف والمشغّلات.",
-                  "الاختبارات مدوّنة، كاشفًا بكاشف.",
+                  "الاختبارات، كاشفًا بكاشف.",
                   "شرح مكتوب لما يفعله النظام عند الإنذار."
                 ]
               }
@@ -1931,7 +1931,7 @@ window.ZY_CONTENT = {
                 "items": [
                   "The detailed quote, zone by zone.",
                   "The layout plan of the detectors and call points.",
-                  "The tests recorded, detector by detector.",
+                  "The tests, detector by detector.",
                   "A written explanation of what the system does when it goes into alarm."
                 ]
               }
@@ -2592,7 +2592,7 @@ window.ZY_CONTENT = {
                   "Le bilan de puissance, équipement par équipement.",
                   "Le devis détaillé, avec l'autonomie annoncée et son calcul.",
                   "Le schéma électrique et les protections installées.",
-                  "Un essai de décharge chronométré, consigné."
+                  "Un essai de décharge chronométré."
                 ]
               }
             ]
@@ -2688,7 +2688,7 @@ window.ZY_CONTENT = {
                   "حساب القدرة، جهازًا بجهاز.",
                   "العرض المفصل، مع الاستقلالية المعلنة وحسابها.",
                   "المخطط الكهربائي والحمايات المركّبة.",
-                  "اختبار تفريغ موقوت ومدوَّن."
+                  "اختبار تفريغ موقوت."
                 ]
               }
             ]
@@ -2784,7 +2784,7 @@ window.ZY_CONTENT = {
                   "The load schedule, item by item.",
                   "The detailed quote, with the runtime announced and how it was calculated.",
                   "The electrical diagram and the protection installed.",
-                  "A timed discharge test, recorded."
+                  "A timed discharge test."
                 ]
               }
             ]
@@ -2880,7 +2880,7 @@ window.ZY_CONTENT = {
                 "title": "Ce que vous recevez",
                 "items": [
                   "Le devis détaillé, avec le modèle de motorisation.",
-                  "Les réglages de force et de ralentissement, notés dans le dossier.",
+                  "Les réglages de force et de ralentissement.",
                   "Les télécommandes et badges remis, avec la procédure de secours."
                 ]
               }
@@ -2975,7 +2975,7 @@ window.ZY_CONTENT = {
                 "title": "ما تستلمه في النهاية",
                 "items": [
                   "العرض المفصل مع طراز المحرك.",
-                  "ضبط القوة والتبطيء، مدوَّن في الملف.",
+                  "ضبط القوة والتبطيء.",
                   "أجهزة التحكم والبطاقات مسلَّمة، مع إجراء الفتح اليدوي."
                 ]
               }
@@ -3070,7 +3070,7 @@ window.ZY_CONTENT = {
                 "title": "What you receive",
                 "items": [
                   "The detailed quote, with the motorisation model.",
-                  "The force and slow-down settings, noted in the file.",
+                  "The force and slow-down settings.",
                   "The remotes and badges handed over, with the emergency procedure."
                 ]
               }
@@ -3092,7 +3092,7 @@ window.ZY_CONTENT = {
       "fr": {
         "seo": {
           "title": "Informatique et web — ZY Tech Solutions",
-          "description": "Postes, serveurs, sauvegarde testée, messagerie professionnelle et site web : un seul interlocuteur pour l'infrastructure et sa vitrine."
+          "description": "Postes, serveurs, sauvegarde, messagerie professionnelle et site web : un seul interlocuteur pour l'infrastructure et sa vitrine."
         },
         "blocks": [
           {
@@ -3188,7 +3188,7 @@ window.ZY_CONTENT = {
       "ar": {
         "seo": {
           "title": "المعلوميات والويب — ZY Tech Solutions",
-          "description": "حواسيب، خوادم، نسخ احتياطي مختبَر، بريد مهني وموقع ويب: جهة واحدة للبنية التحتية ولواجهتها."
+          "description": "حواسيب، خوادم، نسخ احتياطي، بريد مهني وموقع ويب: جهة واحدة للبنية التحتية ولواجهتها."
         },
         "blocks": [
           {
@@ -3284,7 +3284,7 @@ window.ZY_CONTENT = {
       "en": {
         "seo": {
           "title": "IT and web — ZY Tech Solutions",
-          "description": "Workstations, servers, tested backup, business email and website: one contact for the infrastructure and for its shop window."
+          "description": "Workstations, servers, backup, business email and website: one contact for the infrastructure and for its shop window."
         },
         "blocks": [
           {
