@@ -2,7 +2,7 @@
    Objectif : le site reste consultable hors ligne (un visiteur dans un bâtiment sans réseau),
    sans servir une version périmée : les pages passent par le réseau d'abord, les fichiers
    (CSS/JS/icônes) sortent du cache et se mettent à jour en arrière-plan. */
-const VERSION = "zy-2026-12-27-6";
+const VERSION = "zy-2026-12-27-7";
 const BASE = new URL(self.registration.scope).pathname;
 const SHELL = [
   BASE,
@@ -28,7 +28,8 @@ self.addEventListener("install", function (e) {
 self.addEventListener("activate", function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== VERSION; }).map(function (k) { return caches.delete(k); }));
+      // Ne supprimer que nos propres caches : l'origine est partagée par plusieurs applications.
+      return Promise.all(keys.filter(function (k) { return k.indexOf("zy-") === 0 && k !== VERSION; }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });
