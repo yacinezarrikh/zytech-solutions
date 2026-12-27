@@ -570,6 +570,12 @@
     document.title = p.seo.title;
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute("content", p.seo.description);
+    var ogd = document.querySelector('meta[property="og:description"]');
+    if (ogd) ogd.setAttribute("content", p.seo.description);
+    var ogt = document.querySelector('meta[property="og:title"]');
+    if (ogt) ogt.setAttribute("content", p.seo.title);
+    var ogl = document.querySelector('meta[property="og:locale"]');
+    if (ogl) ogl.setAttribute("content", { fr: "fr_FR", ar: "ar_MA", en: "en_US" }[lang] || "fr_FR");
 
     document.getElementById("site-header").innerHTML = renderHeader();
     document.getElementById("site-footer").innerHTML = renderFooter();
