@@ -254,6 +254,7 @@
 
     contact: function (b) {
       var f = b.form, ct = C.site.contact;
+      var dp = (C.pages.devis[lang] || C.pages.devis.fr).blocks.filter(function (x) { return x.type === "devis"; })[0].form;
       var opts = C.services.map(function (s) { return "<option>" + esc(t(s.name, lang)) + "</option>"; }).join("");
       return '<section class="sec"><div class="wrap contact-grid">' +
         "<form class=\"form\" id=\"devis\" novalidate>" +
@@ -272,6 +273,15 @@
           '<button class="btn btn-primary" type="submit">' + rich(t(f.submit, lang)) + ic("arrow") + "</button>" +
           '<p class="form-status" id="form-status" role="status" aria-live="polite"></p>' +
           '<p class="form-note">' + rich(t(f.note, lang)) + "</p>" +
+          '<div class="draft-panel" id="contact-draft-panel" hidden>' +
+            "<h3>" + rich(t(dp.draftTitle, lang)) + "</h3>" +
+            '<div class="cta-row" style="margin:0">' +
+              '<button class="btn btn-ghost" id="contact-copy-button" type="button">' + rich(t(dp.copyRequest, lang)) + "</button>" +
+            "</div>" +
+            '<p class="form-note">' + rich(t(dp.fallback, lang)) + "</p>" +
+            '<div class="field"><label for="contact-copy-text">' + rich(t(dp.copyLabel, lang)) + '</label><textarea id="contact-copy-text" rows="8" readonly dir="auto"></textarea></div>' +
+            '<p class="form-note">' + rich(t(dp.directLabel, lang)) + ' <a dir="ltr" href="mailto:' + esc(ct.email) + '">' + esc(ct.email) + "</a></p>" +
+          "</div>" +
         "</form>" +
         '<aside class="info">' +
           '<div class="info-item">' + ic("phone") + "<div><span>" + rich(t(b.labels.phone, lang)) + "</span><a href=\"tel:" + esc(ct.phoneRaw) + "\">" + esc(ct.phoneDisplay) + "</a><p dir=\"ltr\" style=\"font-size:13px;color:var(--muted)\">" + esc(ct.phoneIntl) + "</p></div></div>" +
@@ -433,8 +443,33 @@
         "?subject=" + encodeURIComponent(t(f.emailSubject, lang)) +
         "&body=" + encodeURIComponent(lines);
       status.textContent = t(f.success, lang);
+      var panel = document.getElementById("contact-draft-panel");
+      var copyText = document.getElementById("contact-copy-text");
+      if (copyText) copyText.value = lines;
+      if (panel) panel.hidden = false;
       window.location.href = url;
     });
+    var copyBtn = document.getElementById("contact-copy-button");
+    var copyArea = document.getElementById("contact-copy-text");
+    var dpage = C.pages.devis[lang] || C.pages.devis.fr;
+    var dform = dpage.blocks.filter(function (x) { return x.type === "devis"; })[0].form;
+    if (copyBtn && copyArea) {
+      copyBtn.addEventListener("click", function () {
+        var statusEl = document.getElementById("form-status");
+        function showManual() {
+          copyArea.focus();
+          copyArea.select();
+          if (statusEl) statusEl.textContent = t(dform.copyManual, lang);
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(copyArea.value).then(function () {
+            if (statusEl) statusEl.textContent = t(dform.copied, lang);
+          }).catch(showManual);
+        } else {
+          showManual();
+        }
+      });
+    }
   }
 
   function wireDevis() {
